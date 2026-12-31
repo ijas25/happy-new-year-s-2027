@@ -46,9 +46,9 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 20% 22%, rgba(59, 130, 246, 0.22), transparent 48%),
-        radial-gradient(circle at 80% 26%, rgba(251, 191, 36, 0.16), transparent 46%),
-        radial-gradient(circle at 50% 80%, rgba(14, 165, 233, 0.14), transparent 55%),
+        radial-gradient(circle at 20% 22%, rgba(59, 130, 246, 0.24), transparent 48%),
+        radial-gradient(circle at 80% 26%, rgba(251, 191, 36, 0.18), transparent 46%),
+        radial-gradient(circle at 50% 80%, rgba(14, 165, 233, 0.15), transparent 55%),
         linear-gradient(180deg, #030611 0%, #071126 55%, #040814 100%);
     }
 
@@ -73,7 +73,7 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 224, 130, 0.9);
+      border: 2px solid rgba(255, 224, 130, 0.92);
       transform: translate(-50%, -50%) scale(0.2);
       opacity: 0;
       z-index: 25;
@@ -296,11 +296,11 @@
       padding: 32px 24px 26px;
       border-radius: 26px;
       text-align: center;
-      background: linear-gradient(160deg, rgba(11, 22, 48, 0.78) 0%, rgba(6, 12, 28, 0.86) 100%);
-      border: 1px solid rgba(255, 209, 102, 0.34);
+      background: linear-gradient(160deg, rgba(11, 22, 48, 0.8) 0%, rgba(6, 12, 28, 0.88) 100%);
+      border: 1px solid rgba(255, 209, 102, 0.36);
       box-shadow:
         0 20px 55px rgba(0, 0, 0, 0.65),
-        0 0 36px rgba(255, 209, 102, 0.14);
+        0 0 38px rgba(255, 209, 102, 0.16);
       opacity: 0;
       transform: translateY(28px) scale(0.92);
       will-change: transform, opacity;
@@ -545,7 +545,7 @@
       const rockets = [];
       const sparks = [];
       const textSparks = [];
-      const MAX_SPARKS = isMobile ? 420 : 680;
+      const MAX_SPARKS = isMobile ? 450 : 720;
       const MAX_TEXT_SPARKS = isMobile ? 160 : 260;
 
       const PALETTES = [
@@ -698,10 +698,10 @@
 
         const count =
           style === "willow"
-            ? (isMobile ? 56 : 92)
+            ? (isMobile ? 58 : 94)
             : style === "ring"
-            ? (isMobile ? 42 : 64)
-            : (isMobile ? 52 : 84);
+            ? (isMobile ? 44 : 66)
+            : (isMobile ? 54 : 86);
 
         for (let i = 0; i < count; i++) {
           let angle;
@@ -764,8 +764,6 @@
               y: burstY,
               targetX,
               targetY,
-              vx: (targetX - burstX) * 0.06,
-              vy: (targetY - burstY) * 0.06,
               color: i % 3 === 0 ? "#ffe8a3" : i % 3 === 1 ? "#ffd166" : "#67e8f9",
               life: 1,
               size: 2.2 + Math.random() * 1.8
@@ -871,7 +869,7 @@
 
           setInterval(() => {
             if (started) launchSalvo();
-          }, isMobile ? 2800 : 2200);
+          }, isMobile ? 2600 : 2100);
         });
       }
 
