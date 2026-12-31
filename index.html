@@ -620,7 +620,6 @@
         try {
           const now = audioCtx.currentTime;
 
-          // Sub-bass boom
           const osc = audioCtx.createOscillator();
           osc.type = "sine";
           osc.frequency.setValueAtTime(125 * power, now);
@@ -635,7 +634,6 @@
           osc.start(now);
           osc.stop(now + 0.46);
 
-          // Noise blast
           const noise = audioCtx.createBufferSource();
           noise.buffer = noiseBuffer;
 
@@ -654,7 +652,6 @@
           noise.start(now);
           noise.stop(now + 0.6);
 
-          // Firecracker crackle pops
           const pops = isMobile ? 5 : 9;
           for (let i = 0; i < pops; i++) {
             const delay = 0.08 + Math.random() * 0.36;
@@ -859,7 +856,6 @@
         shockwave.classList.add("burst");
 
         runCountdown(() => {
-          // Main fireworks burst that ignites the 2027 Ehwa Team text
           launchRocket({
             startX: width * 0.5,
             targetX: width * 0.5,
@@ -898,7 +894,6 @@
         const styles = ["peony", "willow", "ring", "palm", "crackle"];
         const style = styles[Math.floor(Math.random() * styles.length)];
 
-        // Launch a rocket toward tap point and also spawn an instant burst nearby
         launchRocket({
           startX: tx + (Math.random() - 0.5) * 90,
           targetX: tx,
@@ -913,7 +908,6 @@
         ctx.clearRect(0, 0, width, height);
         ctx.globalCompositeOperation = "lighter";
 
-        // Update & draw rockets
         for (let i = rockets.length - 1; i >= 0; i--) {
           const r = rockets[i];
           r.trail.push({ x: r.x, y: r.y });
@@ -945,7 +939,6 @@
           }
         }
 
-        // Update & draw burst sparks
         for (let i = sparks.length - 1; i >= 0; i--) {
           const s = sparks[i];
           s.trail.push({ x: s.x, y: s.y });
@@ -983,7 +976,6 @@
           ctx.fill();
         }
 
-        // Update & draw fireworks-formed text sparks
         for (let i = textSparks.length - 1; i >= 0; i--) {
           const ts = textSparks[i];
           ts.x += (ts.targetX - ts.x) * 0.11;
